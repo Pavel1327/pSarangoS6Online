@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="pSarangoS6Online.Views.vistaEstudiante"
+             Title="vistaEstudiante">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+        <!-- TÍTULO EN COLOR BLANCO -->
+        <Label Text="Semana 6: Servicios Web"
+               FontSize="22"
+               FontAttributes="Bold"
+               TextColor="White"
+               HorizontalOptions="Center" />
+
+        <ListView x:Name="listaEstudiantes"
+                  SeparatorVisibility="Default"
+                  SeparatorColor="#D0D4D8">
+
+            <!-- ENCABEZADO -->
+            <ListView.Header>
+                <Grid Padding="8" BackgroundColor="#2E5C87" ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="70"/>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="80"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Label Text="Código" Grid.Column="0"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalTextAlignment="Center" />
+
+                    <Label Text="Nombre" Grid.Column="1"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalTextAlignment="Center" />
+
+                    <Label Text="Apellido" Grid.Column="2"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalTextAlignment="Center" />
+
+                    <Label Text="Edad" Grid.Column="3"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalTextAlignment="Center" />
+                </Grid>
+            </ListView.Header>
+
+            <!-- FILAS -->
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Grid Padding="8" ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="70"/>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="80"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Label Text="{Binding codigo}" 
+                                   Grid.Column="0"
+                                   HorizontalTextAlignment="Center" />
+
+                            <Label Text="{Binding nombre}" 
+                                   Grid.Column="1"
+                                   HorizontalTextAlignment="Center" />
+
+                            <Label Text="{Binding apellido}" 
+                                   Grid.Column="2"
+                                   HorizontalTextAlignment="Center" />
+
+                            <Label Text="{Binding edad}" 
+                                   Grid.Column="3"
+                                   HorizontalTextAlignment="Center" />
+                        </Grid>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+
+        </ListView>
+
+    </VerticalStackLayout>
+
+</ContentPage>
